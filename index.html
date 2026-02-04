@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Наша мини-история любви</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9f5f0;
+            color: #5a3e36;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Экраны */
+        .screen {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 20px;
+            transition: opacity 0.8s ease;
+        }
+
+        /* Начальный экран */
+        #intro-screen {
+            background: linear-gradient(135deg, #f9f5f0 0%, #e8d8d0 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #intro-screen::before {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(149, 69, 109, 0.1);
+            top: 10%;
+            left: 5%;
+        }
+
+        #intro-screen::after {
+            content: "";
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: rgba(90, 62, 54, 0.08);
+            bottom: 15%;
+            right: 8%;
+        }
+
+        .main-title {
+            font-size: 4.5rem;
+            color: #95456d;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 2;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 3rem;
+            }
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #8c6a5a;
+            margin-bottom: 50px;
+            font-weight: 300;
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            line-height: 1.6;
+        }
+
+        .btn-start {
+            background: linear-gradient(to right, #95456d, #b86b8f);
+            color: white;
+            border: none;
+            padding: 18px 45px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(149, 69, 109, 0.3);
+            position: relative;
+            z-index: 2;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin: 10px;
+        }
+
+        .btn-start:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(149, 69, 109, 0.4);
+            background: linear-gradient(to right, #a9527a, #c87a9f);
+        }
+
+        /* Кнопка галереи */
+        .btn-gallery {
+            background: linear-gradient(to right, #5a3e36, #8c6a5a);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(90, 62, 54, 0.3);
+            position: relative;
+            z-index: 2;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin: 10px;
+        }
+
+        .btn-gallery:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(90, 62, 54, 0.4);
+            background: linear-gradient(to right, #6a4e46, #9c7a6a);
+        }
+
+        /* Кнопка конверта */
+        .envelope-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #95456d, #b86b8f);
+            color: white;
+            border: none;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.8rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(149, 69, 109, 0.4);
+            z-index: 100;
+            animation: pulse 2s infinite;
+        }
+
+        .envelope-btn:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 8px 25px rgba(149, 69, 109, 0.6);
+            background: linear-gradient(135deg, #a9527a, #c87a9f);
+        }
+
+        .envelope-text {
+            font-size: 0.8rem;
+            margin-top: 5px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 5px 15px rgba(149, 69, 109, 0.4);
+            }
+            50% {
+                box-shadow: 0 5px 25px rgba(149, 69, 109, 0.7);
+            }
+            100% {
+                box-shadow: 0 5px 15px rgba(149, 69, 109, 0.4);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .envelope-btn {
+                width: 70px;
+                height: 70px;
+                font-size: 1.5rem;
+                bottom: 20px;
+                right: 20px;
+            }
+            .envelope-text {
+                font-size: 0.7rem;
+            }
+        }
+
+        /* Экран воспоминаний */
+        #memories-screen {
+            display: none;
+            background-color: #f9f5f0;
+            padding-top: 40px;
+            padding-bottom: 40px;
+        }
+
+        /* Экран послания */
+        #message-screen {
+            display: none;
+            background: linear-gradient(135deg, #f9f5f0 0%, #e8d8d0 100%);
+            padding-top: 40px;
+            padding-bottom: 40px;
+            position: relative;
+        }
+
+        .message-container {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .message-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, #95456d, #b86b8f);
+        }
+
+        .message-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #f0e6e0;
+        }
+
+        .message-title {
+            font-size: 2.5rem;
+            color: #95456d;
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .message-title::after {
+            content: "✉️";
+            position: absolute;
+            right: -40px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+        }
+
+        .message-from {
+            font-size: 1.2rem;
+            color: #8c6a5a;
+            font-style: italic;
+        }
+
+        .message-content {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #5a3e36;
+            text-align: left;
+            margin-bottom: 40px;
+            white-space: pre-line;
+        }
+
+        .message-footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #f0e6e0;
+            font-style: italic;
+            color: #8c6a5a;
+        }
+
+        .memories-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(149, 69, 109, 0.2);
+        }
+
+        .memories-title {
+            font-size: 2.8rem;
+            color: #95456d;
+            margin-bottom: 15px;
+        }
+
+        .memories-subtitle {
+            font-size: 1.2rem;
+            color: #8c6a5a;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Контейнер воспоминания */
+        .memory-container {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            margin-bottom: 50px;
+            padding: 30px;
+        }
+
+        .memory-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0e6e0;
+        }
+
+        .memory-date {
+            font-size: 2rem;
+            color: #95456d;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .memory-description {
+            font-size: 1.2rem;
+            color: #5a3e36;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Сетка из 4 фото - ВЕРТИКАЛЬНЫЙ ФОРМАТ */
+        .photos-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 1200px) {
+            .photos-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .photos-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .photo-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            height: 400px; /* Увеличиваем высоту для вертикального формата */
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .photo-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .memory-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        /* Вертикальное фото - портретная ориентация */
+        .memory-photo.portrait {
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .photo-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+            color: white;
+            padding: 20px 15px 10px;
+            font-size: 1rem;
+            text-align: center;
+            font-weight: 500;
+            line-height: 1.4;
+            min-height: 60px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        /* Индикатор номера фото */
+        .photo-number {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(149, 69, 109, 0.9);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+            z-index: 2;
+        }
+
+        /* Пагинация */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .page-btn {
+            background: #95456d;
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(149, 69, 109, 0.3);
+        }
+
+        .page-btn:hover {
+            background: #a9527a;
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(149, 69, 109, 0.4);
+        }
+
+        .page-btn:disabled {
+            background: #c9a8b9;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .page-counter {
+            font-size: 1.3rem;
+            color: #5a3e36;
+            font-weight: 600;
+            background: rgba(149, 69, 109, 0.1);
+            padding: 10px 20px;
+            border-radius: 25px;
+            min-width: 200px;
+        }
+
+        /* Модальное окно галереи */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .modal-content {
+            max-width: 1400px;
+            margin: 40px auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            position: relative;
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            color: #95456d;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: #95456d;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-modal:hover {
+            color: #a9527a;
+            background: rgba(149, 69, 109, 0.1);
+        }
+
+        .url-input-container {
+            margin-bottom: 30px;
+            background: #f9f5f0;
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .url-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e8d8d0;
+            border-radius: 10px;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            transition: border-color 0.3s ease;
+        }
+
+        .url-input:focus {
+            outline: none;
+            border-color: #95456d;
+            box-shadow: 0 0 0 3px rgba(149, 69, 109, 0.1);
+        }
+
+        .add-url-btn {
+            background: #95456d;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .add-url-btn:hover {
+            background: #a9527a;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(149, 69, 109, 0.3);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 250px; /* Вертикальный формат для галереи */
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover .gallery-image {
+            transform: scale(1.05);
+        }
+
+        .remove-photo {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.95);
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            color: #ff0000;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .remove-photo:hover {
+            background: white;
+            transform: scale(1.1);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Кнопка возврата */
+        .btn-back {
+            background: transparent;
+            color: #95456d;
+            border: 2px solid #95456d;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 auto;
+            font-weight: 600;
+        }
+
+        .btn-back:hover {
+            background: rgba(149, 69, 109, 0.1);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(149, 69, 109, 0.2);
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .memories-title {
+                font-size: 2.2rem;
+            }
+            
+            .memory-date {
+                font-size: 1.5rem;
+            }
+            
+            .memory-container {
+                padding: 20px;
+            }
+            
+            .photo-item {
+                height: 350px;
+            }
+            
+            .modal-content {
+                padding: 20px;
+                margin: 20px auto;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            
+            .gallery-item {
+                height: 200px;
+            }
+            
+            .page-counter {
+                font-size: 1.1rem;
+                min-width: 180px;
+                padding: 8px 15px;
+            }
+            
+            .message-container {
+                padding: 30px 20px;
+            }
+            
+            .message-title {
+                font-size: 2rem;
+            }
+            
+            .message-content {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .photos-grid {
+                gap: 10px;
+            }
+            
+            .photo-item {
+                height: 300px;
+            }
+            
+            .photo-caption {
+                font-size: 0.9rem;
+                padding: 15px 10px 8px;
+                min-height: 50px;
+            }
+            
+            .page-counter {
+                font-size: 1rem;
+                min-width: 160px;
+            }
+            
+            .message-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* Анимации */
+        .fade-in {
+            animation: fadeIn 1.2s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .heart {
+            color: #d44d7a;
+            position: absolute;
+            z-index: 1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        /* Заглушка для фото */
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #f0e6e0 0%, #e8d8d0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #8c6a5a;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        /* Прогресс бар */
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: #f0e6e0;
+            border-radius: 2px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, #95456d, #b86b8f);
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Начальный экран -->
+    <div id="intro-screen" class="screen">
+        <h1 class="main-title fade-in">Наша мини-история любви</h1>
+        <p class="subtitle fade-in">История, которая началась с ее язвительного ответа на сообщение и его обиды и продолжается по сей день...</p>
+        <button id="start-btn" class="btn-start fade-in">Посмотреть воспоминания</button>
+        <button id="gallery-btn" class="btn-gallery fade-in">Открыть галерею</button>
+        
+        <!-- Декоративные сердечки -->
+        <div class="heart" style="top: 15%; left: 15%; font-size: 2rem;"><i class="fas fa-heart"></i></div>
+        <div class="heart" style="top: 70%; right: 20%; font-size: 1.5rem;"><i class="fas fa-heart"></i></div>
+        <div class="heart" style="top: 30%; right: 10%; font-size: 1.8rem;"><i class="fas fa-heart"></i></div>
+        <div class="heart" style="top: 85%; left: 10%; font-size: 1.3rem;"><i class="fas fa-heart"></i></div>
+    </div>
+
+    <!-- Экран воспоминаний -->
+    <div id="memories-screen" class="screen">
+        <div class="container">
+            <div class="memories-header">
+                <h2 class="memories-title">Наши 12 воспоминаний</h2>
+                <p class="memories-subtitle">Каждое воспоминание - это 4 особенных момента, которые мы сохранили навсегда</p>
+            </div>
+            
+            <!-- Прогресс бар -->
+            <div class="progress-bar">
+                <div id="progress-fill" class="progress-fill" style="width: 8.33%"></div>
+            </div>
+            
+            <div id="memories-container">
+                <!-- Воспоминания будут добавляться через JavaScript -->
+            </div>
+            
+            <div class="pagination">
+                <button id="prev-page" class="page-btn">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                
+                <div class="page-counter">
+                    Воспоминание <span id="current-memory">1</span> из <span id="total-memories">12</span>
+                </div>
+                
+                <button id="next-page" class="page-btn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            
+            <button id="back-btn" class="btn-back">
+                <i class="fas fa-home"></i> На главную
+            </button>
+        </div>
+    </div>
+
+    <!-- Экран послания -->
+    <div id="message-screen" class="screen">
+        <div class="container">
+            <div class="message-container fade-in">
+                <div class="message-header">
+                    <h2 class="message-title">Тайное послание</h2>
+                    <p class="message-from">Для тебя</p>
+                </div>
+                
+                <div class="message-content">
+Если честно, ты прав, все слова уже сказаны на сотню раз и между нами действительно наступила тишина. Нет сил ругаться у обоих, мы вымотаны. Но я все равно пару ласковых шепну тут тебе.
+
+Ты очень классный парень, правда, Жень. Сам по себе ты очень смешной, добрый, отзывчивый парень. С тобой реально не соскучишься. Я очень хочу, чтоб ты не переживал, что с тобой что то не так, ты реально просто ахуитительный во всех планах, просто так вышло, что мы друг другу будто не подходим. Ведь по отдельности мы оба очень классные люди, а когда нас совмещаешь, получается какая то взрывная смесь.
+звучит как бред, но это реально так выходит.
+
+Я хочу сказать тебе спасибо. Спасибо за каждый смешной момент, за каждую глупость, за каждую улыбку, которую ты мне подарил. Наша история началась максимально сумбурно и странно, но именно это сделало ее особенной.
+
+Ты обиделся на мой язвительный ответ, а потом мы стали друг другу самыми важными людьми буквально за пару дней. Мы прошли через столько смешных и нелепых ситуаций - червячки, шиномонтажка, жена, глупые фото и бесконечные шутки.
+
+Ты - самый удивительный человек, которого я встречала. Ты умеешь смеяться над собой, поддерживать меня в самых бредовых идеях и быть рядом, даже когда все сложно.
+
+Я не знаю, что ждет нас в будущем, но я точно знаю, что безумно благодарна тебе за эту сказку, которую ты мне подарил. Мне безумно сложно тебя отпускать, хочется всегда быть рядом пусть даже просто как друг, как человек, с которым можно поговорить обо всем на свете, да как кто угодно, лишь бы рядом.
+
+Ценю каждую секунду, проведенную с тобой. 
+Люблю тебя, даже когда злюсь.
+Еще раз с днем рождения тебя, Шуш. 
+Береги себя.
+
+Твоя северская хамка ❤️
+                </div>
+                
+                <div class="message-footer">
+                    P.S. Желаю найти тебе свое СИИИИИ в этой жизни
+                </div>
+                
+                <button id="back-from-message" class="btn-back" style="margin-top: 30px;">
+                    <i class="fas fa-arrow-left"></i> Вернуться назад
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно галереи -->
+    <div id="gallery-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Моя галерея</h3>
+                <button id="close-modal" class="close-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="url-input-container">
+                <input type="text" id="photo-url" class="url-input" placeholder="Вставьте ссылку на фото...">
+                <button id="add-photo-btn" class="add-url-btn">Добавить фото</button>
+                <p style="margin-top: 10px; color: #666; font-size: 0.9rem;">
+                    <i class="fas fa-info-circle"></i> Рекомендуемые сервисы: postimages.org, imgbb.com, catbox.moe
+                </p>
+            </div>
+            
+            <div class="gallery-grid" id="gallery-grid">
+                <!-- Фото галереи будут добавляться через JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Кнопка конверта -->
+    <button id="envelope-btn" class="envelope-btn">
+        <i class="fas fa-envelope"></i>
+        <span class="envelope-text">тыкни</span>
+    </button>
+
+    <script>
+        // Данные для 12 воспоминаний, каждое содержит 4 фото
+        const memories = [
+            {
+                id: 1,
+                date: "20 апреля 2025",
+                description: "Начало нашей истории. Те самые милые сообщения, с которых началась химия между северской хамкой и питерским интеллегентом, мармеладные червячки, сломанные бусы и первые впечатления.",
+                photos: [
+                    {
+                        url: "https://i.postimg.cc/3NQrnSQD/Screenshot-20260202-184347-org-telegram-messenger.jpg",
+                        caption: "Северская хамка и Питерский интеллигент"
+                    },
+                    {
+                        url: "https://i.postimg.cc/7h9qNS14/upload-2026-02-03-15-33-07-370.jpg",
+                        caption: "Лучшее музыкальное сопровождение для кормления червячками"
+                    },
+                    {
+                        url: "https://i.postimg.cc/3wBmmvsg/IMG-20260203-162552-417.jpg",
+                        caption: ""
+                    },
+                    {
+                        url: "https://i.postimg.cc/1tv0hqMr/IMG-20260203-162502-541.jpg",
+                        caption: "Криворукий чурбес пытается украсть бусы у малолетки"
+                    }
+                ]
+            },
+            {
+                id: 2,
+                date: "21 апреля 2025",
+                description: "Второе и самое лучшее свидание, которое началось с шиномонтажки, а закончилось предложением руки и сердца.",
+                photos: [
+                    {
+                        url: "https://i.postimg.cc/RhhXhBZk/IMG-20260203-171915.jpg",
+                        caption: ""
+                    },
+                    {
+                        url: "https://i.postimg.cc/D0G4BjjC/IMG-20260203-170446-966.jpg",
+                        caption: ""
+                    },
+                    {
+                        url: "https://i.postimg.cc/J0FKB2yk/IMG-20260203-171937.jpg",
+                        caption: ""
+                    },
+                    {
+                        url: "https://i.postimg.cc/ryR4VsVs/IMG-20260203-170439-691.jpg",
+                        caption: ""
+                    }
+                ]
+            },
+            {
+                id: 3,
+                date: "30 апреля 2025",
+                description: "Наша первая поездка в сиб на 10 день знакомства. Это все казалось чем-то нереальным, какой-то сказкой.",
+                photos: [
+                    {
+                        url: "https://i.postimg.cc/RhCp5tfM/IMG-20260203-172641-526.jpg",
+                        caption: "Одна сбежала от мамки, второй от жены, глупые но счастлииивыееее"
+                    },
+                    {
+                        url: "https://i.postimg.cc/cJQFvhMp/IMG-20260203-172605-673.jpg",
+                        caption: "Шушок младший"
+                    },
+                    {
+                        url: "https://i.postimg.cc/65mjgypn/IMG-20260203-172654-366.jpg",
+                        caption: "В небе звездочка горит - это питерский Зенит"
+                    },
+                    {
+                        url: "https://i.postimg.cc/VLVGpdkB/IMG-20260203-172704-859.jpg",
+                        caption: "Здесь зародилась моя любовь к грузинской кухне(и чаче)"
+                    }
+                ]
+            },
+            {
+                id: 4,
+                date: "1 июня 2025",
+                description: "ЛЕНИНГРААААД!",
+                photos: [
+                    {
+                        url: "https://i.postimg.cc/T3h4knjN/IMG-20260203-173524-419.jpg",
+                        caption: ""
+                    },
+                    {
+                        url: "https://i.postimg.cc/BntVh25k/IMG-20260203-173543-475.jpg",
+                        caption: ""
+                    },
+                    {
+                        url: "https://i.postimg.cc/pLy60KQg/IMG-20260203-173604-290.jpg",
+                        caption: ""
+                    },
+                    {
+                        url: "https://i.postimg.cc/52jRP85h/IMG-20260203-173614-394.jpg",
+                        caption: ""
+                    }
+                ]
+            },
+            {
+                id: 5,
+                date: "4 сентября 2025",
+                description: "Решили в ужасный холод помочить ножки в Томи. Ты аж до трусов разделся. Мы дураки? Да, но счастливые!",
+                photos: [
+                    {
+                        url: "https://i.postimg.cc/RZRc209w/IMG-20260203-170408-364.jpg",
+                        caption: ""
+                    },
+                    {
+                        url: "https://i.postimg.cc/HkHwSyqR/IMG-20260203-174016-670.jpg",
+                        caption: ""
+                    },
+                    {
+                        url: "https://i.postimg.cc/fRKx1bZm/IMG-20260203-174018-820.jpg",
+                        caption: ""
+                    },
+                    {
+                        url: "https://i.postimg.cc/JzmNTXwn/Screenshot-20260203-174213-org-telegram-messenger-edit-29774882497912.jpg",
+                        caption: "В этот момент я поняла, что у меня самый лучший мужчина в мире"
+                    }
+                ]
+            },
+            {
+                id: 6,
+                date: "16 сентября 2025",
+                description: "Наш самый лучший поход в кино. Без комментариев.",
+                photos: [
+                    {
+                        url: "https://i.postimg.cc/dtDPhhNV/IMG-20260203-174656-544.jpg",
+                        caption: ""
+                    },
+                    {
+                        url: "https://i.postimg.cc/pX7NzP3Y/IMG-20260203-174658-459.jpg",
+                        caption: "Мне было до безумия стыдно быть в этом наряде, но рядом с тобой мне было спокойно и не стыдно"
+                    },
+                    {
+                        url: "https://i.postimg.cc/QdW2qRrn/IMG-20260203-174700-710.jpg",
+                        caption: "Идиоты"
+                    },
+                    {
+                        url: "https://i.postimg.cc/5tdZKn4M/IMG-20260203-174710-262.jpg",
+                        caption: ""
+                    }
+                ]
+            },
+            {
+                id: 7,
+                date: "экстрим",
+                description: "Думаю эту подборку нет смысла комментировать, и сам понимаешь что это за места",
+                photos: [
+                    {
+                        url: "https://i.postimg.cc/d1LQw5yf/IMG-20260203-175412-936.jpg",
+                        caption: "С"
+                    },
+                    {
+                        url: "https://i.postimg.cc/ydk6sLZ2/IMG-20260203-175459-342.jpg",
+                        caption: "Е"
+                    },
+                    {
+                        url: "https://i.postimg.cc/pd0Vwwpk/Screenshot-20260203-175634-org-telegram-messenger-edit-30633392789251.jpg",
+                        caption: "К"
+                    },
+                    {
+                        url: "https://i.postimg.cc/qM0fGm7K/IMG-20260203-175358-882-edit-30763306252483.jpg",
+                        caption: "С"
+                    }
+                ]
+            },
+            {
+                id: 8,
+                date: "йоу",
+                description: "Наши совместные походы в зал, мне нравилось с тобой заниматься",
+                photos: [
+                    {
+                        url: "https://i.postimg.cc/WbbDLN42/IMG-20260204-140933-126.jpg",
+                        caption: ""
+                    },
+                    {
+                        url: "https://i.postimg.cc/KvvKSGYm/IMG-20260204-140942-139.jpg",
+                        caption: ""
+                    },
+                    {
+                        url: "https://i.postimg.cc/nccsbFLx/IMG-20260204-141346-996.jpg",
+                        caption: ""
+                    },
+                    {
+                        url: "https://i.postimg.cc/kXXV3JgL/IMG-20260204-141607-277.jpg",
+                        caption: ""
+                    }
+                ]
+            },
+            {
+                id: 9,
+                date: "6 декабря 2025",
+                description: "Это был кайфовейший день. Мы с тобой постряпали блинчики и поехали аж на два стендапа с братом чуркой Альбертом",
+                photos: [
+                    {
+                        url: "https://i.postimg.cc/hjtF45QR/IMG-20260204-141119-601.jpg",
+                        caption: "Сасемся"
+                    },
+                    {
+                        url: "https://i.postimg.cc/fLR4WrSs/IMG-20260204-141123-224.jpg",
+                        caption: "Не сасемся, смотрим шоу"
+                    },
+                    {
+                        url: "https://i.postimg.cc/nzh8VPjN/IMG-20260204-141130-576.jpg",
+                        caption: "Опять не сасемся, мама палит"
+                    },
+                    {
+                        url: "https://i.postimg.cc/DZwVfM4n/IMG-20260204-141144-030.jpg",
+                        caption: "После сасаний"
+                    }
+                ]
+            },
+            {
+                id: 10,
+                date: "21 сентября 2025",
+                description: "Это мы с тобой картошечку пожарить решили",
+                photos: [
+                    {
+                        url: "https://i.postimg.cc/Bv1pTcWH/IMG-20260204-140538-564.jpg",
+                        caption: "Учит меня пользоваться плитой в первый раз в жизни"
+                    },
+                    {
+                        url: "https://i.postimg.cc/d0T62mMB/IMG-20260204-140558-176.jpg",
+                        caption: "У них были на столько разные вкусовые предпочтения, что даже картошку они жарили в разных сковородках"
+                    },
+                    {
+                        url: "https://i.postimg.cc/wBs2XcKc/IMG-20260204-140604-302.jpg",
+                        caption: "На самом деле я просто сифозная и тебе страшно есть со мной с отдной сковородки. Ты посмотри на эту рожу протокольную"
+                    },
+                    {
+                        url: "https://i.postimg.cc/d0T62mMj/IMG-20260204-140552-274.jpg",
+                        caption: "Э мамбо мамбо италияна"
+                    }
+                ]
+            },
+            {
+                id: 11,
+                date: "Январь",
+                description: "В последнее время у нас с тобой все стало очень сложно, поэтому пусть тут будет немного хороших январских воспоминаний",
+                photos: [
+                    {
+                        url: "https://i.postimg.cc/9X1kFbcB/IMG-20260204-143634-216.jpg",
+                        caption: "Выглядишь ты тут как кот, стащивший сосиску со стола"
+                    },
+                    {
+                        url: "https://i.postimg.cc/xjgZT593/IMG-20260204-143658-681.jpg",
+                        caption: "Игра в кальмара 3. Борьба за жизнь в библиотеке"
+                    },
+                    {
+                        url: "https://i.postimg.cc/VL6VStNr/IMG-20260204-143707-874.jpg",
+                        caption: "Это фотка из будущего, нам на ней по 50 лет, мы скуфы и мы счастливы. Осваиваем новые технологии"
+                    },
+                    {
+                        url: "https://i.postimg.cc/wBhfKcWp/IMG-20260204-143649-308.jpg",
+                        caption: "Кажется в этих конфетках что то было..."
+                    }
+                ]
+            },
+            {
+                id: 12,
+                date: "",
+                description: ".",
+                photos: [
+                    {
+                        url: "https://i.postimg.cc/T2QsY0Tn/IMG-20260204-143725-572.jpg",
+                        caption: "Наша любимая поза для фото"
+                    },
+                    {
+                        url: "https://i.postimg.cc/jd5FWfjy/IMG-20260204-143813-243.jpg",
+                        caption: "Душевнобольная надела подгузник на голову и попыталась перегрызть горло санитару. Сос!"
+                    },
+                    {
+                        url: "https://i.postimg.cc/mZVn2jTN/IMG-20260204-143830-891.jpg",
+                        caption: "Зоофилия"
+                    },
+                    {
+                        url: "https://i.postimg.cc/854Zckg8/IMG-20260204-143638-415.jpg",
+                        caption: "Эти сучки так и ждут чтоб кто то кончил им на личико"
+                    }
+                ]
+            }
+        ];
+
+        // Элементы DOM
+        const introScreen = document.getElementById('intro-screen');
+        const memoriesScreen = document.getElementById('memories-screen');
+        const messageScreen = document.getElementById('message-screen');
+        const startBtn = document.getElementById('start-btn');
+        const galleryBtn = document.getElementById('gallery-btn');
+        const envelopeBtn = document.getElementById('envelope-btn');
+        const backBtn = document.getElementById('back-btn');
+        const backFromMessageBtn = document.getElementById('back-from-message');
+        const memoriesContainer = document.getElementById('memories-container');
+        const prevPageBtn = document.getElementById('prev-page');
+        const nextPageBtn = document.getElementById('next-page');
+        const currentMemoryEl = document.getElementById('current-memory');
+        const totalMemoriesEl = document.getElementById('total-memories');
+        const progressFill = document.getElementById('progress-fill');
+        
+        // Элементы модального окна
+        const galleryModal = document.getElementById('gallery-modal');
+        const closeModalBtn = document.getElementById('close-modal');
+        const photoUrlInput = document.getElementById('photo-url');
+        const addPhotoBtn = document.getElementById('add-photo-btn');
+        const galleryGrid = document.getElementById('gallery-grid');
+
+        // Настройки пагинации
+        let currentMemoryIndex = 0;
+        const totalMemories = memories.length;
+
+        // Инициализация воспоминаний
+        function initMemories() {
+            // Устанавливаем общее количество воспоминаний
+            totalMemoriesEl.textContent = totalMemories;
+            
+            // Загружаем первое воспоминание
+            loadMemory(currentMemoryIndex);
+        }
+
+        // Обновление прогресс бара
+        function updateProgressBar() {
+            const progress = ((currentMemoryIndex + 1) / totalMemories) * 100;
+            progressFill.style.width = `${progress}%`;
+        }
+
+        // Загрузка воспоминания
+        function loadMemory(index) {
+            // Очищаем контейнер
+            memoriesContainer.innerHTML = '';
+            
+            // Обновляем номер текущего воспоминания
+            currentMemoryEl.textContent = index + 1;
+            
+            // Обновляем прогресс бар
+            updateProgressBar();
+            
+            // Получаем текущее воспоминание
+            const memory = memories[index];
+            
+            // Создаем контейнер для воспоминания
+            const memoryElement = document.createElement('div');
+            memoryElement.className = 'memory-container fade-in';
+            
+            // Создаем HTML для фотографий
+            let photosHTML = '';
+            memory.photos.forEach((photo, i) => {
+                photosHTML += `
+                    <div class="photo-item">
+                        <div class="photo-number">${i + 1}</div>
+                        <img src="${photo.url}" alt="Фото ${i + 1}" class="memory-photo portrait"
+                             onerror="this.onerror=null; this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23f0e6e0%22/><text x=%2250%22 y=%2255%22 text-anchor=%22middle%22 fill=%22%238c6a5a%22 font-size=%2214%22>Фото ${i + 1}</text></svg>';">
+                        <div class="photo-caption">${photo.caption}</div>
+                    </div>
+                `;
+            });
+            
+            memoryElement.innerHTML = `
+                <div class="memory-header">
+                    <div class="memory-date">Воспоминание ${memory.id}: ${memory.date}</div>
+                    <div class="memory-description">${memory.description}</div>
+                </div>
+                
+                <div class="photos-grid">
+                    ${photosHTML}
+                </div>
+            `;
+            
+            memoriesContainer.appendChild(memoryElement);
+            
+            // Обновляем состояние кнопок
+            prevPageBtn.disabled = index === 0;
+            nextPageBtn.disabled = index === totalMemories - 1;
+        }
+
+        // Переход к следующему воспоминанию
+        function nextMemory() {
+            if (currentMemoryIndex < totalMemories - 1) {
+                currentMemoryIndex++;
+                loadMemory(currentMemoryIndex);
+            }
+        }
+
+        // Переход к предыдущему воспоминанию
+        function prevMemory() {
+            if (currentMemoryIndex > 0) {
+                currentMemoryIndex--;
+                loadMemory(currentMemoryIndex);
+            }
+        }
+
+        // Работа с галереей
+        let galleryPhotos = [];
+
+        // Загрузка галереи из localStorage
+        function loadGallery() {
+            const savedGallery = localStorage.getItem('loveStoryGallery');
+            if (savedGallery) {
+                galleryPhotos = JSON.parse(savedGallery);
+            }
+            renderGallery();
+        }
+
+        // Сохранение галереи в localStorage
+        function saveGallery() {
+            localStorage.setItem('loveStoryGallery', JSON.stringify(galleryPhotos));
+        }
+
+        // Отображение галереи
+        function renderGallery() {
+            galleryGrid.innerHTML = '';
+            
+            if (galleryPhotos.length === 0) {
+                galleryGrid.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: #8c6a5a;">
+                        <i class="fas fa-images" style="font-size: 3rem; margin-bottom: 20px; opacity: 0.5;"></i>
+                        <h3 style="margin-bottom: 10px;">Галерея пуста</h3>
+                        <p>Добавьте свои фото, чтобы они отображались здесь</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            galleryPhotos.forEach((photoUrl, index) => {
+                const galleryItem = document.createElement('div');
+                galleryItem.className = 'gallery-item';
+                galleryItem.innerHTML = `
+                    <img src="${photoUrl}" alt="Фото из галереи" class="gallery-image"
+                         onerror="this.onerror=null; this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23f0e6e0%22/><text x=%2250%22 y=%2255%22 text-anchor=%22middle%22 fill=%22%238c6a5a%22 font-size=%2212%22>Фото ${index + 1}</text></svg>';">
+                    <button class="remove-photo" data-index="${index}">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                galleryGrid.appendChild(galleryItem);
+            });
+            
+            // Добавляем обработчики для кнопок удаления
+            document.querySelectorAll('.remove-photo').forEach(button => {
+                button.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    if (confirm('Удалить это фото из галереи?')) {
+                        galleryPhotos.splice(index, 1);
+                        saveGallery();
+                        renderGallery();
+                    }
+                });
+            });
+        }
+
+        // Проверка URL фото
+        async function checkImageUrl(url) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = () => resolve(true);
+                img.onerror = () => resolve(false);
+                img.src = url;
+            });
+        }
+
+        // Добавление фото в галерею
+        async function addPhotoToGallery() {
+            const url = photoUrlInput.value.trim();
+            
+            if (!url) {
+                alert('Пожалуйста, введите ссылку на фото');
+                return;
+            }
+            
+            // Проверяем, является ли URL валидным
+            try {
+                new URL(url);
+                
+                // Показываем загрузку
+                addPhotoBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Проверка...';
+                addPhotoBtn.disabled = true;
+                
+                // Проверяем, загружается ли фото
+                const isValid = await checkImageUrl(url);
+                
+                if (!isValid) {
+                    alert('Не удалось загрузить фото. Возможно:\n1. Ссылка неверная\n2. Фото недоступно\n3. Используйте postimages.org или imgbb.com');
+                    addPhotoBtn.innerHTML = 'Добавить фото';
+                    addPhotoBtn.disabled = false;
+                    return;
+                }
+                
+                galleryPhotos.push(url);
+                saveGallery();
+                renderGallery();
+                photoUrlInput.value = '';
+                
+                // Показываем подтверждение
+                addPhotoBtn.innerHTML = '<i class="fas fa-check"></i> Добавлено!';
+                setTimeout(() => {
+                    addPhotoBtn.innerHTML = 'Добавить фото';
+                    addPhotoBtn.disabled = false;
+                }, 1500);
+                
+            } catch (e) {
+                alert('Пожалуйста, введите корректную ссылку на фото (начинается с http:// или https://)');
+                addPhotoBtn.innerHTML = 'Добавить фото';
+                addPhotoBtn.disabled = false;
+            }
+        }
+
+        // Открытие модального окна
+        function openGalleryModal() {
+            galleryModal.style.display = 'block';
+            loadGallery();
+            photoUrlInput.focus();
+        }
+
+        // Закрытие модального окна
+        function closeGalleryModal() {
+            galleryModal.style.display = 'none';
+            photoUrlInput.value = '';
+            addPhotoBtn.innerHTML = 'Добавить фото';
+            addPhotoBtn.disabled = false;
+        }
+
+        // Показать экран с посланием
+        function showMessageScreen() {
+            introScreen.style.display = 'none';
+            memoriesScreen.style.display = 'none';
+            messageScreen.style.display = 'flex';
+            window.scrollTo(0, 0);
+        }
+
+        // Переключение между экранами
+        startBtn.addEventListener('click', () => {
+            introScreen.style.display = 'none';
+            memoriesScreen.style.display = 'flex';
+            initMemories();
+            window.scrollTo(0, 0);
+        });
+
+        galleryBtn.addEventListener('click', openGalleryModal);
+
+        // Обработчик кнопки конверта
+        envelopeBtn.addEventListener('click', showMessageScreen);
+
+        backBtn.addEventListener('click', () => {
+            memoriesScreen.style.display = 'none';
+            introScreen.style.display = 'flex';
+            currentMemoryIndex = 0;
+            updateProgressBar();
+            window.scrollTo(0, 0);
+        });
+
+        // Кнопка возврата с экрана послания
+        backFromMessageBtn.addEventListener('click', () => {
+            messageScreen.style.display = 'none';
+            introScreen.style.display = 'flex';
+            window.scrollTo(0, 0);
+        });
+
+        // Навигация по воспоминаниям
+        prevPageBtn.addEventListener('click', prevMemory);
+        nextPageBtn.addEventListener('click', nextMemory);
+
+        // Работа с модальным окном
+        closeModalBtn.addEventListener('click', closeGalleryModal);
+        addPhotoBtn.addEventListener('click', addPhotoToGallery);
+
+        // Закрытие модального окна при клике вне его
+        galleryModal.addEventListener('click', (e) => {
+            if (e.target === galleryModal) {
+                closeGalleryModal();
+            }
+        });
+
+        // Добавление фото по нажатию Enter
+        photoUrlInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                addPhotoToGallery();
+            }
+        });
+
+        // Добавляем поддержку клавиатуры
+        document.addEventListener('keydown', (e) => {
+            if (memoriesScreen.style.display === 'flex') {
+                if (e.key === 'ArrowLeft') {
+                    prevMemory();
+                } else if (e.key === 'ArrowRight') {
+                    nextMemory();
+                } else if (e.key === 'Escape') {
+                    memoriesScreen.style.display = 'none';
+                    introScreen.style.display = 'flex';
+                    currentMemoryIndex = 0;
+                    updateProgressBar();
+                }
+            }
+            
+            if (galleryModal.style.display === 'block' && e.key === 'Escape') {
+                closeGalleryModal();
+            }
+            
+            if (messageScreen.style.display === 'flex' && e.key === 'Escape') {
+                messageScreen.style.display = 'none';
+                introScreen.style.display = 'flex';
+            }
+        });
+
+        // Инициализация при загрузке страницы
+        window.addEventListener('load', () => {
+            // Создаем декоративные элементы
+            const heartsContainer = document.createElement('div');
+            heartsContainer.style.position = 'fixed';
+            heartsContainer.style.top = '0';
+            heartsContainer.style.left = '0';
+            heartsContainer.style.width = '100%';
+            heartsContainer.style.height = '100%';
+            heartsContainer.style.pointerEvents = 'none';
+            heartsContainer.style.zIndex = '1';
+            document.body.appendChild(heartsContainer);
+            
+            // Создаем несколько плавающих сердечек
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '<i class="fas fa-heart"></i>';
+                heart.style.fontSize = `${Math.random() * 1.5 + 1}rem`;
+                heart.style.left = `${Math.random() * 100}%`;
+                heart.style.top = `${Math.random() * 100}%`;
+                heart.style.animationDelay = `${Math.random() * 5}s`;
+                heart.style.opacity = `${Math.random() * 0.5 + 0.3}`;
+                heartsContainer.appendChild(heart);
+            }
+            
+            // Загружаем галерею
+            loadGallery();
+            
+            // Показываем кнопку конверта через 3 секунды
+            setTimeout(() => {
+                envelopeBtn.style.opacity = '1';
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
